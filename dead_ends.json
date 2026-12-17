@@ -22,7 +22,7 @@
       "id": "DE-03",
       "path": "Port community wfts-ai-chat / wfts-chinese-tool as the core of an offline experience.",
       "why_it_wastes_tokens": "Reviewed 2026-12-17: these are wrappers that depend on the running game and/or online services (LLM/TTS/ASR). They are not local offline engines and stop working when the service stops.",
-      "evidence": ["ARCH-04", "OFFLINE-02"],
+      "evidence": ["COMM-01"],
       "pivot": "Rebuild a local voice loop (multilingual ASR + local/online TTS with offline fallback). Keep only the good ideas (push-to-talk, virtual audio routing) if you still have a live client."
     },
     {

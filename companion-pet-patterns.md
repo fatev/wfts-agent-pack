@@ -2,15 +2,17 @@
 
 Audience: an engineer/product designer building a **personal companion desktop pet**, or an AI agent advising one. This is a pattern extraction from the WftS offline-preservation project; it is **not** a ready pet template. The original game's IP, story, art, voice and character must not be reused in a public product.
 
+**Provenance note:** “the offline build did” below refers to the independent reconstruction built for this project; its story graph, persona prompt, voice loop and provider routing are **authored/observed offline patterns**, not recovered original server code. Original server-side prompt, story schema and TTS internals were not captured [ARCH-03][STORY-01]. “The visible game did” refers to UI/story behavior seen in the game or its extracted text. Do not cite this document as proof of how Anuttacon's servers worked.
+
 ## 0. One-line thesis
 
-The game's valuable engineering pattern is **“authored backbone + LLM improvisation + relationship state + interruptible voice + local data”**. A good pet needs the same, but replaces finite chapters/endings with **daily micro-events, long-term memory, proactive scheduling and safety boundaries**.
+The most reusable engineering pattern from this project is **“authored backbone + LLM improvisation + relationship state + interruptible voice + local data”**. A good pet needs the same, but replaces finite chapters/endings with **daily micro-events, long-term memory, proactive scheduling and safety boundaries**.
 
 ## 1. Seven patterns worth borrowing
 
 ### 1. Authored backbone + LLM voice (scripted state machine, not pure chat)
 
-**What the game did:** a story graph owns chapters/beats/choices/endings; the LLM only writes in-character dialogue for the current beat. It gets chapter/situation/relationship/next-hint context and is told not to advance the plot. This keeps pacing, canon and testability.
+**What the offline build did (authored pattern):** a story graph owns chapters/beats/choices/endings; the LLM only writes in-character dialogue for the current beat. It gets chapter/situation/relationship/next-hint context and is told not to advance the plot. This keeps pacing, canon and testability. *(The original server's schema is unknown; this is our reconstruction pattern.)*
 
 **Pet translation:** define **small authored events** instead of a long plot:
 
@@ -23,7 +25,7 @@ The game's valuable engineering pattern is **“authored backbone + LLM improvis
 
 ### 2. Persona, relationship state and memory injection
 
-**What the game did:** system prompt holds canon persona + relationship map; each turn injects current chapter/situation/choices/affection/bond and reply rules (Chinese colloquial, 1–3 sentences, no stage directions/Markdown/emoji, no AI/System reveal, don't speak for the player, don't reveal future plot). Settings hold player name and reply language.
+**What the offline build did (authored prompt; original prompt unknown):** system prompt holds canon persona + relationship map; each turn injects current chapter/situation/choices/affection/bond and reply rules (Chinese colloquial, 1–3 sentences, no stage directions/Markdown/emoji, no AI/System reveal, don't speak for the player, don't reveal future plot). Settings hold player name and reply language.
 
 **Pet translation:** use a layered prompt:
 
@@ -37,7 +39,7 @@ The game's valuable engineering pattern is **“authored backbone + LLM improvis
 
 ### 3. Presence state machine (idle / listening / thinking / speaking / interrupted)
 
-**What the game did:** “incoming call” metaphor, speaking/idle portrait swap, waveform, subtitles, explicit prompt (`CLICK TO REPLY`, `STELLA IS SPEAKING`), and a low-bandwidth visual feed. The user always knows what the system is doing.
+**What the visible game/offline build did:** “incoming call” metaphor, speaking/idle portrait swap, waveform, subtitles, explicit prompt (`CLICK TO REPLY`, `STELLA IS SPEAKING`), and a low-bandwidth visual feed. The user always knows what the system is doing. *(UI cues are observed/recreated; the state machine is authored offline.)*
 
 **Pet translation:**
 
@@ -50,19 +52,19 @@ The game's valuable engineering pattern is **“authored backbone + LLM improvis
 
 ### 4. Interruptible voice loop
 
-**What the game did (offline build):** hold-to-talk → 16k WAV → local faster-whisper → auto-send (optional edit mode) → NDJSON-streamed LLM reply → TTS queue; recording/new message interrupts current speech; Edge TTS → offline SAPI fallback; subtitles-only mode; skip-speech.
+**What the offline build did:** hold-to-talk → 16k WAV → local faster-whisper → auto-send (optional edit mode) → NDJSON-streamed LLM reply → TTS queue; recording/new message interrupts current speech; Edge TTS → offline SAPI fallback; subtitles-only mode; skip-speech.
 
 **Pet translation:**
 
 - Push-to-talk first (less privacy risk, fewer false triggers); add wake word/VAD later with a visible indicator and easy local-only mode.
 - **Barge-in:** pressing the mic / starting to speak ducks or stops TTS immediately; cancel the TTS fetch/audio cleanly.
-- **First-sentence latency matters more than total**: start TTS on the first sentence while the LLM continues (or use pre-cached short phrases). The game’s offline TTS started only after the whole reply was complete; a pet should stream sentence-by-sentence.
+- **First-sentence latency matters more than total**: start TTS on the first sentence while the LLM continues (or use pre-cached short phrases). The offline build's TTS started only after the whole reply was complete; a pet should stream sentence-by-sentence.
 - **Explicit error paths:** no mic permission, ASR empty, TTS offline, model 401/timeout — each gets a short, non-blaming message + a fallback; never leave the UI in “thinking” forever.
 - Test interleavings: record while TTS speaking, send while TTS playing, click skip during generation, ASR auto-send race. These were real bugs in the offline build [ENG-02].
 
 ### 5. Provider abstraction + cost routing
 
-**What the game did:** Ollama / OpenAI-compatible (DeepSeek preset) / Anthropic, connection test, model label, local fallback. This avoided hard dependency on one service.
+**What the offline build did:** Ollama / OpenAI-compatible (DeepSeek preset) / Anthropic, connection test, model label, local fallback. This avoided hard dependency on one service.
 
 **Pet translation:**
 
@@ -73,11 +75,11 @@ The game's valuable engineering pattern is **“authored backbone + LLM improvis
 - **Cache:** pre-warm local models; cache TTS for fixed phrases; cache embeddings; compress old memories.
 - **Transparency:** label which model/provider is speaking when it changes; disclose when a cloud model receives text; allow “local only”.
 
-**Why:** a companion is a recurring cost, not a one-off purchase. Uncontrolled memory + always-on cloud = unbounded spend and latency. The game build itself lacked a usage meter; add it from day one.
+**Why:** a companion is a recurring cost, not a one-off purchase. Uncontrolled memory + always-on cloud = unbounded spend and latency. The offline build itself lacked a usage meter; add it from day one.
 
 ### 6. Local-first data and user control
 
-**What the game did:** single SQLite save + settings + export Markdown + reset; data stays local except chosen model/TTS calls. It did not yet have long-term memory.
+**What the offline build did:** single SQLite save + settings + export Markdown + reset; data stays local except chosen model/TTS calls. It did not yet have long-term memory.
 
 **Pet translation:** design memory from the start:
 
@@ -95,7 +97,7 @@ Add: export JSON/Markdown, full delete, per-item forget, pause memory, encryptio
 
 ### 7. Data-driven verification
 
-**What the game did:** story authored as data; 54/54 playable beats reachable; 9/9 endings walked; a threshold bug made one ending unreachable and was caught by traversal [STORY-03]; browser E2E included fake mic and audio state [OFFLINE-03].
+**What the offline build did:** story authored as data; 54/54 playable beats reachable; 9/9 endings walked; a threshold bug made one ending unreachable and was caught by traversal [STORY-03]; browser E2E included fake mic and audio state [OFFLINE-03].
 
 **Pet translation:**
 

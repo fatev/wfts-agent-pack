@@ -9,7 +9,7 @@
 
 ## 0. What this is
 
-This is the distilled, evidence-tagged output of a **personal preservation / reverse-engineering project** for the UE5 game *Whispers from the Star* (Anuttacon) ahead of its **2026-12-24 00:00 UTC+8** shutdown. The original client was found to be a **cloud-streamed game**: 3D rendering, LLM, TTS, story state and memory live on the server. A private offline replacement client was built for personal use; it is **not** distributed in this pack.
+This is the distilled, evidence-tagged output of a **personal preservation / reverse-engineering project** for the UE5 game *Whispers from the Star* (Anuttacon) ahead of its **reported 2026-12-24 00:00 UTC+8 shutdown** (see `TIME-01`; verify the current official notice before relying on the date). The original client was found to be a **cloud-streamed game**: 3D rendering, LLM, TTS, story state and memory live on the server. A private offline replacement client was built for personal use; it is **not** distributed in this pack.
 
 **Use this pack to avoid spending tokens on known dead ends**, to decide whether a preservation/offline-companion project is worth doing, to plan a local-first implementation, and to borrow engineering patterns for a **companion desktop-pet** project. It is deliberately a **knowledge pack, not an asset pack**.
 
@@ -20,7 +20,7 @@ If you are an agent: do not redo the reverse engineering from scratch. Read `fac
 - **The original game cannot be made fully playable offline from this work.** Its 3D/voice/LLM/prompt/save were cloud-side. No private server can restore what never existed locally.
 - **What was recoverable locally:** original OpenWords story (51 nodes × 8 languages, including zh-CN), UI PNGs (394), original fonts, UI/SFX audio, an English-only Whisper ASR model, and static client/protocol material. **No usable 3D meshes, skeletal animation, full-motion video, or original Stella voice.**
 - **What was built (private, personal use):** an independent local web client that reuses the original Chinese story text + UI/fonts/scene concept art + captured gameplay stills, with authored bridge dialogue/choices, Ollama / OpenAI-compatible / Anthropic model switching, local Chinese ASR, and Edge/SAPI Chinese TTS. It has **9 chapters, 54 beats, 6 good + 3 bad endings**; **54/54 beats and 9/9 endings were reachability-tested**.
-- **Chinese voice on the original client:** the built-in ASR is `Whisper small.en` (English only); community Chinese tools reviewed were **online wrappers depending on the live service**. For an offline/Chinese experience, plan to rebuild the voice pipeline, not tweak a locale.
+- **Chinese voice on the original client:** the built-in ASR is `Whisper small.en` (English only); community Chinese tools reviewed were **online wrappers depending on the live service** [COMM-01]. For an offline/Chinese experience, plan to rebuild the voice pipeline, not tweak a locale.
 - **DeepSeek:** supported via the OpenAI-compatible path (`https://api.deepseek.com/v1`, `deepseek-chat`) with preset/model switching and clear no-key errors; **real DeepSeek calls were NOT tested in this project** (no API key supplied). Treat that step as **pending user verification**; this pack does not claim it was tested.
 - **Raw repo warning:** the private project contains original game text/art/fonts and private logs. **Do not publish it as-is.** Publish only a sanitized knowledge pack like this one.
 
@@ -32,7 +32,7 @@ If you are an agent: do not redo the reverse engineering from scratch. Read `fac
 | Need evidence/citations or exact claims | `facts.json` + `dead_ends.json` |
 | How to run the project with fewer tokens / other agents / logging | `token_playbook.md` + `AGENTS.md` |
 | Companion desktop-pet design, memory, voice, cost, safety | `companion-pet-patterns.md` |
-| What to capture before 2026-12-24 | `preservation-checklist.md` |
+| What to capture before the reported 2026-12-24 shutdown (verify) | `preservation-checklist.md` |
 
 ### 1.2 Glossary (use these terms consistently)
 
@@ -42,7 +42,7 @@ If you are an agent: do not redo the reverse engineering from scratch. Read `fac
 - **Canon** — the game's own OpenWords text (primary). Fan remakes/wikis are secondary and may differ.
 - **Observed / reported / partial** — see status definitions in `facts.json`; do not turn them into universal claims.
 
-## 2. Facts (condensed; authoritative JSON: `facts.json`; 21 facts)
+## 2. Facts (condensed; authoritative JSON: `facts.json`; 22 facts)
 
 | ID | Claim (condensed) | Status |
 |---|---|---|
@@ -51,6 +51,7 @@ If you are an agent: do not redo the reverse engineering from scratch. Read `fac
 | ARCH-03 | Official LLM prompt is not present locally; protocol can request it, but no actual prompt text was captured. Content unknown. | verified (absence) / unknown (content) |
 | ARCH-04 | Built-in ASR is Whisper `small.en` (English-only); no Chinese ASR model was shipped. | verified |
 | ARCH-05 | On 2026-12-17 the original client connected but was unstable (disconnects/restarts); a Chinese player clip was transcribed locally but did not reach/progress the story; no server save/prompt/TTS capture was obtained. | observed (environment-specific) |
+| COMM-01 | Community `wfts-ai-chat` / `wfts-chinese-tool` reviewed 2026-12-17: wrappers depending on the live game and/or online services; not local offline engines. | observed (point-in-time) |
 | PROTO-01 | Cloud AI path is WebSocket + binary protobuf; static analysis reconstructed 26 protos and catalogued 135 command IDs; not live-frame-validated. | verified (static) |
 | ASSET-01 | Extraction yielded 51 OpenWords nodes × 8 languages (incl. zh-CN), 394 UI PNGs, 20 WAV SFX, fonts, ASR model; ~1.2 GB including intermediates. | verified |
 | ASSET-02 | Game resources use encrypted packaging; this public pack deliberately omits keys, offsets, decryption and bypass steps. | policy |
@@ -73,14 +74,14 @@ Full list with pivots: `dead_ends.json`.
 
 - **DE-01** Search the local installation for usable 3D meshes/video/animation to rebuild cloud visuals → none; no such assets in the packages.
 - **DE-02** Point the original client at a local mock server expecting the full original experience → UI may boot, but cloud 3D/LLM/TTS/story/memory are absent.
-- **DE-03** Port community `wfts-ai-chat` / `wfts-chinese-tool` as an offline core → reviewed 2026-12-17: online/live-service wrappers; they stop being a solution after shutdown.
+- **DE-03** Port community `wfts-ai-chat` / `wfts-chinese-tool` as an offline core → reviewed 2026-12-17: online/live-service wrappers; they stop being a solution after shutdown [COMM-01].
 - **DE-04** Search local packages for the official system prompt or hidden lore → prompt is server-side; no actual prompt was captured. Write an explicit, authored canon prompt instead.
 - **DE-05** Use the built-in `Whisper small.en` for Chinese → English-only; add/replace with a multilingual/local ASR.
 - **DE-06** Treat a fan remake/wiki as canon → diverges from primary text; lock a canon source and label authored material.
 - **DE-07** Keep retrying the unstable live client to capture everything → time sink; time-box capture of uniquely cloud-side things (3D/voice/prompt) only.
 - **DE-08** Look for a hidden official offline mode → no evidence; architecture is cloud-dependent.
 - **DE-09** Look for Stella's original voice in local audio files → local audio is UI/SFX; character voice was cloud TTS. Use a substitute voice with explicit disclosure.
-- **DE-10** Plan to capture server-side material after 2026-12-24 → too late; capture before the deadline if you still can.
+- **DE-10** Plan to capture server-side material after the reported 2026-12-24 shutdown → too late; capture before the deadline if you still can. Verify the date officially.
 - **DE-11** Have an agent re-read all extracted binaries/assets “to understand the project” → huge token sink; read this pack / facts / dead ends first; inspect only a targeted file when a new fact truly requires it.
 - **DE-12** Publish the private project repo as-is → contains copyrighted assets/text and private logs; publish only sanitized knowledge (this pack).
 
@@ -130,7 +131,7 @@ See `companion-pet-patterns.md`. The short version:
 
 This pack is **date-stamped research, not legal advice and not self-publishing**. A human publisher is responsible for confirming legal/ToS scope, license/attribution, time-sensitive facts and the destination, and for uploading only this public pack (not any private repo, assets, logs or review files). Those publisher checks are intentionally **not** a dependency on an external file: treat the pack as complete and self-contained; marked `reported` items remain time-sensitive, and scope notes (`policy`) state what this pack does and does not cover.
 
-Time-sensitive facts (shutdown date, refund contact, community tool status, DeepSeek model names/pricing, fan-project state) are marked accordingly. If you are reading this **after 2026-12-24**, the original service is gone; the offline patterns and preservation guidance still apply, and any “revive the original server” offer should be treated with suspicion.
+Time-sensitive facts (shutdown date, refund contact, community tool status, DeepSeek model names/pricing, fan-project state) are marked accordingly. If you are reading this **after the reported 2026-12-24 shutdown** (verify), the original service is likely gone; the offline patterns and preservation guidance still apply, and any “revive the original server” offer should be treated with suspicion.
 
 ---
 

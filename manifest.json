@@ -2,7 +2,7 @@
   "name": "Whispers from the Star — Offline Preservation Agent Pack",
   "version": "1.0.0",
   "as_of": "2026-12-17",
-  "generated_at": "2026-12-17T22:32:57+08:00",
+  "generated_at": "2026-12-17T22:47:52+08:00",
   "language": "zh-CN (technical terms in English)",
   "canonical_url": "https://github.com/fatev/wfts-agent-pack",
   "raw_entry_url": "https://raw.githubusercontent.com/fatev/wfts-agent-pack/main/llms.txt",
@@ -24,13 +24,13 @@
     "cost_schema": "cost-ledger.schema.json"
   },
   "counts": {
-    "facts": 21,
+    "facts": 22,
     "dead_ends": 14,
     "files_including_manifest": 12
   },
   "bytes": {
-    "llms_txt": 16785,
-    "llms_full_txt": 94478
+    "llms_txt": 17208,
+    "llms_full_txt": 96754
   },
   "contains": {
     "game_assets": false,
@@ -80,8 +80,8 @@
   "files": [
     {
       "path": "AGENTS.md",
-      "bytes": 7777,
-      "sha256": "e0c20b4e6663c787de22f512304f30cbe64e3fc129a2ba40924280921e486341"
+      "bytes": 7823,
+      "sha256": "3ea9e2df13977c1e652df81c3ce28b207fc9fa7f50ba439cfceae7711251c06b"
     },
     {
       "path": "LICENSE.md",
@@ -91,12 +91,12 @@
     {
       "path": "README.md",
       "bytes": 1867,
-      "sha256": "7356d83f34ec4b85ce25dc3c2c167e0e725e8f27e18a76a59a54c2d2bbcb7664"
+      "sha256": "df9f9b54abf68e14e018ce97f04a45379415397f8a02f542ce6bbd9d41351156"
     },
     {
       "path": "companion-pet-patterns.md",
-      "bytes": 16256,
-      "sha256": "b3e3df68eaea21ea40dfcd99e0b4875429951322bef88b5f87c7c01e58426b19"
+      "bytes": 17082,
+      "sha256": "ccb9a417e19298d5dc06109c43976812a3be7881dec29af9421c5e6318c8c049"
     },
     {
       "path": "cost-ledger.schema.json",
@@ -105,23 +105,23 @@
     },
     {
       "path": "dead_ends.json",
-      "bytes": 7709,
-      "sha256": "5dd56ae92318257cdb6a0df5394cc6ae5ac1384d6e02eb99d84aaeaf060ebd5a"
+      "bytes": 7695,
+      "sha256": "45c64b4d2d3706b8348afc187f77dbd957b1926e4b62740e562e6d84a28e869a"
     },
     {
       "path": "facts.json",
-      "bytes": 19874,
-      "sha256": "90e8b2899984736ea352e5759be7aa9c29316c133da0e9a48222cbf0e8e28df0"
+      "bytes": 20869,
+      "sha256": "b355a94c03e837091c49c3221ab288e6905af9962f936419d42017e805d3b9f4"
     },
     {
       "path": "llms-full.txt",
-      "bytes": 94478,
-      "sha256": "6ec4a0ce6261963180a7654f5b8c7fe15b37b01b28554a7821e9a8b6fe84849d"
+      "bytes": 96754,
+      "sha256": "eefef25c2ba0e0eebcad2c4c612bae7b966d62bf780e179adc92b4d432fcb877"
     },
     {
       "path": "llms.txt",
-      "bytes": 16785,
-      "sha256": "0b04802db37b4406b6be2911f27f9e45eca59116805cebcddceecc77b717e136"
+      "bytes": 17208,
+      "sha256": "4dd699f6ba6c3e36e19498e4751bda9adb8f098f2c99ecf1b291454980204d82"
     },
     {
       "path": "preservation-checklist.md",

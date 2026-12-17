@@ -2,7 +2,7 @@
 
 You are an AI agent asked to help with one of:
 
-1. preserving *Whispers from the Star* (WftS) before/after its 2026-12-24 shutdown;
+1. preserving *Whispers from the Star* (WftS) before/after its reported 2026-12-24 shutdown (verify the current official notice);
 2. building or evaluating an offline, Chinese-friendly replacement for a cloud-only game;
 3. borrowing patterns for a **personal companion desktop-pet** project;
 4. extending/critiquing the private work this pack summarizes.

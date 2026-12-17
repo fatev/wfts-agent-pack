@@ -94,6 +94,24 @@
       ]
     },
     {
+      "id": "COMM-01",
+      "domain": "community",
+      "claim": "Reviewed on 2026-12-17: community wrappers wfts-ai-chat and wfts-chinese-tool rely on the running game and/or online services; they are not local offline engines and are not a post-shutdown solution. Their current status may change.",
+      "status": "observed",
+      "confidence": "medium",
+      "evidence": [
+        "Read of the community projects' public descriptions/code and related research notes on 2026-12-17.",
+        "Not re-tested end-to-end against the live game in this project; the original live connection was unstable."
+      ],
+      "implications": [
+        "Do not port these as the core of an offline build; plan a local voice pipeline instead.",
+        "Re-check their current state before relying on this note; they may be updated or renamed."
+      ],
+      "caveats": [
+        "This is a point-in-time review of third-party projects, not an endorsement or a legal judgment."
+      ]
+    },
+    {
       "id": "ARCH-06",
       "domain": "security",
       "claim": "The live login path produces/uses account credentials (Steam ticket and platform token). This pack contains none, and they are not needed for the offline build.",

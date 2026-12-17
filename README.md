@@ -15,7 +15,7 @@ Files:
 - `llms.txt` — index + fast answers + hard rules
 - `llms-full.txt` — single-file concatenation
 - `AGENTS.md` — obligations/read order/output contract for agents
-- `facts.json` — 21 evidence-tagged claims
+- `facts.json` — 22 evidence-tagged claims
 - `dead_ends.json` — 14 token-wasting paths + pivots
 - `token_playbook.md` — budgets, model routing, logging/sanitization, prompt template
 - `preservation-checklist.md` — pre-shutdown capture checklist
