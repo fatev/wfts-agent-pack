@@ -2,7 +2,7 @@
   "name": "Whispers from the Star — Offline Preservation Agent Pack",
   "version": "1.0.0",
   "as_of": "2026-12-17",
-  "generated_at": "2026-12-17T22:47:52+08:00",
+  "generated_at": "2026-12-17T22:52:15+08:00",
   "language": "zh-CN (technical terms in English)",
   "canonical_url": "https://github.com/fatev/wfts-agent-pack",
   "raw_entry_url": "https://raw.githubusercontent.com/fatev/wfts-agent-pack/main/llms.txt",
@@ -29,8 +29,8 @@
     "files_including_manifest": 12
   },
   "bytes": {
-    "llms_txt": 17208,
-    "llms_full_txt": 96754
+    "llms_txt": 17376,
+    "llms_full_txt": 96922
   },
   "contains": {
     "game_assets": false,
@@ -115,13 +115,13 @@
     },
     {
       "path": "llms-full.txt",
-      "bytes": 96754,
-      "sha256": "eefef25c2ba0e0eebcad2c4c612bae7b966d62bf780e179adc92b4d432fcb877"
+      "bytes": 96922,
+      "sha256": "dbb135e4f58abd90860ff662f88ac753424d3efa629b5648a5ff6fd6e8edb69e"
     },
     {
       "path": "llms.txt",
-      "bytes": 17208,
-      "sha256": "4dd699f6ba6c3e36e19498e4751bda9adb8f098f2c99ecf1b291454980204d82"
+      "bytes": 17376,
+      "sha256": "063adf2fd6222fb6887cdb4635fdba0fc72ad486630d81ce5bd7a96ad4f8aab5"
     },
     {
       "path": "preservation-checklist.md",

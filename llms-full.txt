@@ -54,6 +54,7 @@ If you are an agent: do not redo the reverse engineering from scratch. Read `fac
 | ARCH-03 | Official LLM prompt is not present locally; protocol can request it, but no actual prompt text was captured. Content unknown. | verified (absence) / unknown (content) |
 | ARCH-04 | Built-in ASR is Whisper `small.en` (English-only); no Chinese ASR model was shipped. | verified |
 | ARCH-05 | On 2026-12-17 the original client connected but was unstable (disconnects/restarts); a Chinese player clip was transcribed locally but did not reach/progress the story; no server save/prompt/TTS capture was obtained. | observed (environment-specific) |
+| ARCH-06 | The live login path uses account credentials (Steam ticket/platform token); this pack contains none, and the offline build does not need them. | verified |
 | COMM-01 | Community `wfts-ai-chat` / `wfts-chinese-tool` reviewed 2026-12-17: wrappers depending on the live game and/or online services; not local offline engines. | observed (point-in-time) |
 | PROTO-01 | Cloud AI path is WebSocket + binary protobuf; static analysis reconstructed 26 protos and catalogued 135 command IDs; not live-frame-validated. | verified (static) |
 | ASSET-01 | Extraction yielded 51 OpenWords nodes × 8 languages (incl. zh-CN), 394 UI PNGs, 20 WAV SFX, fonts, ASR model; ~1.2 GB including intermediates. | verified |
