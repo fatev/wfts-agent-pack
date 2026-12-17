@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/wfts-agent-pack/cost-ledger.schema.json",
+  "title": "Companion/Agent Run Ledger Entry",
+  "description": "One JSONL record per phase/task. Record metadata only; never write API keys, tokens, raw story text, player audio, chat logs or private paths. Use estimates when exact token counts are unavailable; keep estimation_method explicit.",
+  "type": "object",
+  "required": ["timestamp", "phase", "task", "outcome", "wall_minutes"],
+  "additionalProperties": false,
+  "properties": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp with timezone."
+    },
+    "pack_version": {
+      "type": "string",
+      "default": "1.0.0"
+    },
+    "phase": {
+      "type": "string",
+      "enum": ["orientation", "capture", "reverse_engineering", "asset_extraction", "protocol", "implementation", "voice", "testing", "debugging", "documentation", "publish", "other"]
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short, non-sensitive description of the task."
+    },
+    "actor": {
+      "type": "string",
+      "description": "Role, e.g. lead-agent, subagent-assets, human."
+    },
+    "provider": {
+      "type": "string",
+      "description": "e.g. local-ollama, deepseek, openai, anthropic, human."
+    },
+    "model": {
+      "type": "string",
+      "description": "Exact model id/version when known."
+    },
+    "tool_calls": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "wall_minutes": {
+      "type": "number",
+      "minimum": 0
+    },
+    "input_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "output_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cached_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cost": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Reported/estimated cost in currency units."
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "estimation_method": {
+      "type": "string",
+      "enum": ["provider_usage", "local_tokenizer", "character_estimate", "unknown"],
+      "default": "unknown"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": ["verified_fact", "artifact_built", "test_passed", "test_failed", "blocked", "pivoted", "no_new_fact", "human_review_needed"]
+    },
+    "new_fact_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "IDs of facts added/changed by this phase."
+    },
+    "artifacts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Relative paths or short names only; never private absolute paths."
+    },
+    "decision": {
+      "type": "string",
+      "description": "One-line decision/why, if any."
+    },
+    "next": {
+      "type": "string",
+      "description": "Cheapest next test or next action."
+    },
+    "privacy_reviewed": {
+      "type": "boolean",
+      "default": false,
+      "description": "True only after confirming no secrets/private/copyrighted raw content in this record."
+    }
+  }
+}

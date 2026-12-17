@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "wfts-agent-pack",
+  "as_of": "2026-12-17",
+  "definition": "Approaches that are known to waste tokens/time or are out of scope. Check this list before proposing exploration. Evidence references facts.json IDs where applicable.",
+  "dead_ends": [
+    {
+      "id": "DE-01",
+      "path": "Search local game files for usable 3D meshes, characters, skeletal animation or full-motion video to rebuild the original visuals offline.",
+      "why_it_wastes_tokens": "The local installation does not contain those assets; 3D is cloud-streamed. Agents can burn many turns unpacking, grepping and classifying stubs.",
+      "evidence": ["ARCH-01", "ARCH-02", "ASSET-01"],
+      "pivot": "Use captured gameplay stills / official concept art / UI art in a clearly-labeled recreation; preserve motion only by recording before shutdown."
+    },
+    {
+      "id": "DE-02",
+      "path": "Point the original client at a local mock server and expect the full original experience (LLM, TTS, 3D, story, memory).",
+      "why_it_wastes_tokens": "A local mock can satisfy UI/bootstrap routes, but the cloud 3D renderer, LLM, TTS, server-side story and saves are absent. You end up debugging a shell that cannot become the game.",
+      "evidence": ["ARCH-01", "ARCH-02", "ARCH-03"],
+      "pivot": "Build an independent local client that owns its own story state, prompts, model, voice and database."
+    },
+    {
+      "id": "DE-03",
+      "path": "Port community wfts-ai-chat / wfts-chinese-tool as the core of an offline experience.",
+      "why_it_wastes_tokens": "Reviewed 2026-12-17: these are wrappers that depend on the running game and/or online services (LLM/TTS/ASR). They are not local offline engines and stop working when the service stops.",
+      "evidence": ["ARCH-04", "OFFLINE-02"],
+      "pivot": "Rebuild a local voice loop (multilingual ASR + local/online TTS with offline fallback). Keep only the good ideas (push-to-talk, virtual audio routing) if you still have a live client."
+    },
+    {
+      "id": "DE-04",
+      "path": "Search the local packages for the official system prompt or hidden lore; expect an exact prompt copy.",
+      "why_it_wastes_tokens": "The prompt is server-side and was not captured. No verified official prompt text exists in this project. More unpacking of local files will not find it.",
+      "evidence": ["ARCH-03"],
+      "pivot": "Write an explicit canon-grounded authored prompt and label it as authored. If the live service is still up, time-box a capture of the prompt response; do not claim an authored prompt is original."
+    },
+    {
+      "id": "DE-05",
+      "path": "Use the game's built-in Whisper small.en for Chinese speech input.",
+      "why_it_wastes_tokens": "It is English-only. Tuning it or changing a locale setting will not produce reliable Chinese.",
+      "evidence": ["ARCH-04"],
+      "pivot": "Add a multilingual local ASR model (e.g. faster-whisper small) and test with real spoken Chinese; keep an edit-before-send mode."
+    },
+    {
+      "id": "DE-06",
+      "path": "Treat fan remakes, fandom wikis or a favorite streamer's summary as canon, then ask an LLM to fill the gaps.",
+      "why_it_wastes_tokens": "Fan projects diverge from the game text (character profile/age differences were observed). Mixing sources causes rewrites and fact-check loops.",
+      "evidence": ["STORY-02"],
+      "pivot": "Lock one primary canon (the game's own text), record provenance, mark authored bridge material, and keep a short canon sheet for prompts."
+    },
+    {
+      "id": "DE-07",
+      "path": "Keep relaunching and retrying the unstable live client until every scene/line/prompt is captured.",
+      "why_it_wastes_tokens": "In this run the client disconnected/restarted after a few minutes and player speech did not progress the story. An agent can spend unbounded turns without new verified facts.",
+      "evidence": ["ARCH-05"],
+      "pivot": "Time-box live capture (e.g. a few attempts) and prioritize unique cloud-only material: 3D footage + audio, original voice, system prompt response, personal chat/save evidence. Build the offline fallback in parallel."
+    },
+    {
+      "id": "DE-08",
+      "path": "Look for an official offline mode, offline flag, or local server bundle.",
+      "why_it_wastes_tokens": "No evidence was found; the architecture is cloud-dependent.",
+      "evidence": ["ARCH-01", "ARCH-02"],
+      "pivot": "Assume no official offline mode; check official announcements only if needed, then plan a local replacement."
+    },
+    {
+      "id": "DE-09",
+      "path": "Search local audio assets for Stella's original voice or use them as an offline voice pack.",
+      "why_it_wastes_tokens": "Local audio found is UI/SFX; character voice was served by cloud TTS. Looking for a full local voice bank is unproductive.",
+      "evidence": ["ASSET-01", "OFFLINE-02"],
+      "pivot": "Use a clearly-disclosed substitute voice (Chinese neural TTS, local SAPI). Preserve the original voice only through recordings."
+    },
+    {
+      "id": "DE-10",
+      "path": "Plan to collect server-side material or your own cloud chat history after 2026-12-24.",
+      "why_it_wastes_tokens": "The service is reported to end 2026-12-24 00:00 UTC+8. Server-side prompt/voice/live scenes/state will be unreachable after shutdown; waiting wastes the only window.",
+      "evidence": ["TIME-01", "ARCH-05"],
+      "pivot": "Capture before the deadline if you still have access. After shutdown, work from your recordings and the offline patterns."
+    },
+    {
+      "id": "DE-11",
+      "path": "Ask an agent to read/reverse-engineer all extracted binaries and assets 'to understand the project' before reading the distilled pack.",
+      "why_it_wastes_tokens": "Tens of thousands of extracted files (about 1.2 GB with intermediates) and large binaries. Most questions are already answered by facts/dead ends.",
+      "evidence": ["ASSET-01"],
+      "pivot": "Read llms.txt + facts.json + dead_ends.json first. Only inspect a targeted file/symbol/command when a new fact truly requires it; write the result back as an addendum."
+    },
+    {
+      "id": "DE-12",
+      "path": "Publish the private project/repo as-is, or upload an archive with assets, story text, screenshots, captures or logs.",
+      "why_it_wastes_tokens": "Not merely token waste: copyright, privacy and credential risks. Also makes the public artifact heavy and legally exposed.",
+      "evidence": ["ASSET-02", "ARCH-06", "LIMIT-01"],
+      "pivot": "Publish only sanitized knowledge (this pack). Keep private repo/assets/captures local. Delete logs and settings before any sharing."
+    },
+    {
+      "id": "DE-13",
+      "path": "Assume an LLM-generated lore recap or a fan wiki sentence is primary evidence for original text/voice/settings.",
+      "why_it_wastes_tokens": "LLMs hallucinate details and fan sources diverge; you'll spend more tokens reconciling contradictions and may mislabel authored text as original.",
+      "evidence": ["STORY-01", "STORY-02"],
+      "pivot": "Cite extracted primary text or clearly mark authored/canon-uncertain; if a source is unavailable, say unknown."
+    },
+    {
+      "id": "DE-14",
+      "path": "Get a full offline Chinese voice experience on the original client by only switching subtitle/voice locale settings.",
+      "why_it_wastes_tokens": "The shipped ASR is English-only and original voice TTS is cloud-side; locale flags alone do not add Chinese interaction.",
+      "evidence": ["ARCH-04", "OFFLINE-02"],
+      "pivot": "Use an independent local voice pipeline, or (only while live) a community virtual-audio bridge with the caveats in DE-03."
+    }
+  ]
+}

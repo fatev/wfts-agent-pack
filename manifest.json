@@ -1,0 +1,137 @@
+{
+  "name": "Whispers from the Star — Offline Preservation Agent Pack",
+  "version": "1.0.0",
+  "as_of": "2026-12-17",
+  "generated_at": "2026-12-17T22:32:57+08:00",
+  "language": "zh-CN (technical terms in English)",
+  "canonical_url": "https://github.com/fatev/wfts-agent-pack",
+  "raw_entry_url": "https://raw.githubusercontent.com/fatev/wfts-agent-pack/main/llms.txt",
+  "raw_full_url": "https://raw.githubusercontent.com/fatev/wfts-agent-pack/main/llms-full.txt",
+  "audience": {
+    "primary": "AI agents (llms.txt convention)",
+    "secondary": "humans who direct agents"
+  },
+  "license": "CC BY-NC-SA 4.0 (pack text only; no game material licensed)",
+  "entrypoints": {
+    "ai_first": "llms.txt",
+    "single_file": "llms-full.txt",
+    "agent_rules": "AGENTS.md",
+    "machine_facts": "facts.json",
+    "dead_ends": "dead_ends.json",
+    "token_playbook": "token_playbook.md",
+    "companion_pet": "companion-pet-patterns.md",
+    "preservation": "preservation-checklist.md",
+    "cost_schema": "cost-ledger.schema.json"
+  },
+  "counts": {
+    "facts": 21,
+    "dead_ends": 14,
+    "files_including_manifest": 12
+  },
+  "bytes": {
+    "llms_txt": 16785,
+    "llms_full_txt": 94478
+  },
+  "contains": {
+    "game_assets": false,
+    "story_text": false,
+    "encryption_keys": false,
+    "decryption_or_bypass_steps": false,
+    "game_internal_endpoints_or_tokens": false,
+    "public_documentation_urls_mentioned": [
+      "https://api.deepseek.com/v1"
+    ],
+    "raw_captures": false,
+    "player_audio": false,
+    "screenshots_or_images": false,
+    "personal_data": false
+  },
+  "not_included": [
+    "WhispersStar_Offline/ (private personal app; copyrighted assets/story/screenshots)",
+    "WhispersStar_Analysis/ (private raw analysis, captures, assets, logs)",
+    "WhispersStar_AgentPack_REVIEW/ (human review / publishing helper; not public)"
+  ],
+  "safety_scan": {
+    "status": "pass",
+    "forbidden_pattern_hits": 0,
+    "story_overlap": {
+      "zh_18gram_matches": 0,
+      "en_12word_matches": 0,
+      "checked": true,
+      "zh_examples": [],
+      "en_examples": []
+    },
+    "missing_links": [],
+    "non_text_files": [],
+    "binary_like_files": []
+  },
+  "publisher_notes": {
+    "self_contained": true,
+    "prepublication_checks_handled_outside_this_pack": [
+      "legal/ToS/scope",
+      "time-sensitive facts",
+      "license/attribution",
+      "publication destination",
+      "final no-private-files check"
+    ],
+    "reader_note": "Time-sensitive facts are marked reported; policy items state scope. No external review file is required to use this pack."
+  },
+  "hash_algorithm": "sha256",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 7777,
+      "sha256": "e0c20b4e6663c787de22f512304f30cbe64e3fc129a2ba40924280921e486341"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 1776,
+      "sha256": "ba045a7dedb5e5d1d6999549d5a62700a2359dd476b6263ea6b73520c1e5d96d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1867,
+      "sha256": "7356d83f34ec4b85ce25dc3c2c167e0e725e8f27e18a76a59a54c2d2bbcb7664"
+    },
+    {
+      "path": "companion-pet-patterns.md",
+      "bytes": 16256,
+      "sha256": "b3e3df68eaea21ea40dfcd99e0b4875429951322bef88b5f87c7c01e58426b19"
+    },
+    {
+      "path": "cost-ledger.schema.json",
+      "bytes": 3165,
+      "sha256": "fc49b037636564d7e41021e2f5d544bc17abc426309ac3f0c9f9276e59b237f9"
+    },
+    {
+      "path": "dead_ends.json",
+      "bytes": 7709,
+      "sha256": "5dd56ae92318257cdb6a0df5394cc6ae5ac1384d6e02eb99d84aaeaf060ebd5a"
+    },
+    {
+      "path": "facts.json",
+      "bytes": 19874,
+      "sha256": "90e8b2899984736ea352e5759be7aa9c29316c133da0e9a48222cbf0e8e28df0"
+    },
+    {
+      "path": "llms-full.txt",
+      "bytes": 94478,
+      "sha256": "6ec4a0ce6261963180a7654f5b8c7fe15b37b01b28554a7821e9a8b6fe84849d"
+    },
+    {
+      "path": "llms.txt",
+      "bytes": 16785,
+      "sha256": "0b04802db37b4406b6be2911f27f9e45eca59116805cebcddceecc77b717e136"
+    },
+    {
+      "path": "preservation-checklist.md",
+      "bytes": 5252,
+      "sha256": "c42b161fc46daf788e9ce377465342d1722278310123fe07c2b679d178d2d446"
+    },
+    {
+      "path": "token_playbook.md",
+      "bytes": 11607,
+      "sha256": "586ea6d8a1bf87465ff9d0cc30c241f30a662bb91776db4f099018156ff14e41"
+    }
+  ]
+}

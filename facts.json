@@ -1,0 +1,347 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "wfts-agent-pack",
+  "as_of": "2026-12-17",
+  "language": "zh-CN",
+  "scope": "Distilled, evidence-tagged findings from a personal offline-preservation project for Whispers from the Star (Anuttacon) and a local companion-client build. Public-safe summary only: no game assets, story text, keys, offsets, game-internal endpoints, captures or personal data. Public provider documentation URLs (e.g. DeepSeek's API base) are the only external URLs.",
+  "status_definitions": {
+    "verified": "Reproduced/checked directly in this project on or before 2026-12-17.",
+    "observed": "Seen in this test environment; may vary by machine, network, model or date.",
+    "partial": "Part verified; an important part remains untested.",
+    "reported": "From official/community sources or second-hand notes; re-check current primary sources before relying on it.",
+    "policy": "Scope/legal/editorial rule for this pack, not a technical measurement."
+  },
+  "facts": [
+    {
+      "id": "ARCH-01",
+      "domain": "architecture",
+      "claim": "The client is a UE5.3 local shell (UI, text, fonts, audio, ASR) while 3D rendering, LLM, TTS, story state, memory and account state are cloud-side.",
+      "status": "verified",
+      "confidence": "high",
+      "evidence": [
+        "Full inspection of the local pak/IoStore packages and runtime config, 2026-12-17.",
+        "Runtime observation: title/incoming call/stream connect require the production service; local files lack the 3D/LLM/TTS runtime."
+      ],
+      "implications": [
+        "An offline replacement must recreate/ substitute cloud functions; it cannot merely launch the original client without a server.",
+        "Do not budget for finding a local LLM/TTS/3D implementation inside the installed game."
+      ]
+    },
+    {
+      "id": "ARCH-02",
+      "domain": "architecture",
+      "claim": "3D visuals are cloud-streamed. The local packages contain no usable 3D scene/character meshes, skeletal animation, or full-motion video that could rebuild the original real-time visuals.",
+      "status": "verified",
+      "confidence": "high",
+      "evidence": [
+        "Asset extraction: world/character content was absent or stub-level; no usable scene meshes/animation/video found.",
+        "Runtime: live visual feed is a streamed video surface through the cloud-streaming player path."
+      ],
+      "implications": [
+        "Original dynamic visuals are not recoverable from the installed files.",
+        "Preserve them only via recording before shutdown; an offline build can use captured stills, concept art and authored motion."
+      ]
+    },
+    {
+      "id": "ARCH-03",
+      "domain": "architecture",
+      "claim": "The official LLM system prompt is not present in local resources. The protocol includes a request/response for the chat-session prompt, but no actual prompt text was captured during this project.",
+      "status": "verified",
+      "confidence": "high",
+      "evidence": [
+        "Local extraction and string/symbol search found no official system prompt.",
+        "Static protocol material contains the prompt request/response messages; live capture of the response was not achieved because the client connection was unstable."
+      ],
+      "implications": [
+        "Do not claim an offline prompt is 'the original prompt'.",
+        "An independent build should write an explicit, canon-grounded prompt and label it as authored.",
+        "Official prompt content remains unknown; a time-boxed live capture before shutdown is the only path."
+      ],
+      "caveats": [
+        "Absence of the prompt locally is verified; the prompt's content is unknown, not 'empty' or 'trivial'."
+      ]
+    },
+    {
+      "id": "ARCH-04",
+      "domain": "voice",
+      "claim": "Built-in ASR is Whisper small.en (English-only GGML, about 465 MB); no Chinese ASR model was shipped with the game.",
+      "status": "verified",
+      "confidence": "high",
+      "evidence": [
+        "ASR model files and default ASR configuration extracted from the installed game.",
+        "No alternate multilingual ASR package found."
+      ],
+      "implications": [
+        "Chinese voice input requires adding/replacing ASR; changing a locale flag is not enough.",
+        "A local multilingual model such as faster-whisper small is a practical offline choice (as used by the private build)."
+      ]
+    },
+    {
+      "id": "ARCH-05",
+      "domain": "runtime",
+      "claim": "On 2026-12-17 the original client could reach the production service and start the call, but was unstable (disconnects/restarts after a few minutes). One Chinese player clip was transcribed locally but did not reach the service or advance the story. No server-side save, official prompt, or TTS response was captured.",
+      "status": "observed",
+      "confidence": "medium",
+      "evidence": [
+        "Multiple launch/connect attempts on the test machine, 2026-12-17.",
+        "Local player-voice cache existed; server progression did not advance; no dispatch save file appeared.",
+        "No captured live frames/prompt/TTS response in the project."
+      ],
+      "implications": [
+        "Do not assume the live client is reliable enough for a full playthrough capture.",
+        "Time-box live capture and prioritize unique cloud-only material; do not make an offline project depend on the original client.",
+        "This observation is environment/time-specific; retest if you still have access."
+      ]
+    },
+    {
+      "id": "ARCH-06",
+      "domain": "security",
+      "claim": "The live login path produces/uses account credentials (Steam ticket and platform token). This pack contains none, and they are not needed for the offline build.",
+      "status": "verified",
+      "confidence": "high",
+      "evidence": [
+        "Static login/protocol analysis; runtime credential material is deliberately excluded from public artifacts."
+      ],
+      "implications": [
+        "Never paste, log, request or publish credentials; never use another person's ticket/token.",
+        "If any credential was ever written to a log, delete/rotate it; do not include raw logs in a public pack."
+      ]
+    },
+    {
+      "id": "PROTO-01",
+      "domain": "protocol",
+      "claim": "The cloud AI path uses WebSocket with binary protobuf messages. Static analysis reconstructed 26 .proto schemas and catalogued 135 command IDs; this was not validated against live frames in this project. A separate cloud-streaming player path carries the 3D video.",
+      "status": "verified",
+      "confidence": "medium",
+      "evidence": [
+        "Restored proto files and command catalog derived from client static analysis, 2026-12-17.",
+        "Live frame capture was not achieved.",
+        "The pack omits game-internal endpoints, frames, signing details and credentials."
+      ],
+      "implications": [
+        "Further protocol work needs legal review and a stable authorized capture; do not treat the reconstructed catalog as fully live-validated.",
+        "The LLM/story path and the 3D video stream are separate concerns; an offline rebuild does not need to reproduce either wire protocol."
+      ]
+    },
+    {
+      "id": "ASSET-01",
+      "domain": "assets",
+      "claim": "Extraction yielded 51 OpenWords story nodes across 8 languages (en-US, zh-CN, zh-TW, ja-JP, ko-KR, fr-FR, de-DE, es-ES; zh-CN included), 394 UI PNGs, 20 WAV UI/SFX files, original fonts and the English ASR model. Extracted files including intermediates total about 1.2 GB.",
+      "status": "verified",
+      "confidence": "high",
+      "evidence": [
+        "Counts measured from the extraction folder on 2026-12-17.",
+        "OpenWords table keys/languages checked directly; English and Chinese story text present."
+      ],
+      "implications": [
+        "The original Chinese story text and a large part of the UI can be reused for a personal offline client.",
+        "Assets are copyrighted: counts and findings may be shared, the files themselves should not be redistributed."
+      ]
+    },
+    {
+      "id": "ASSET-02",
+      "domain": "assets",
+      "claim": "Game resources use encrypted packaging. This public pack deliberately omits keys, offsets, decryption steps and any DRM-bypass instructions.",
+      "status": "policy",
+      "confidence": "high",
+      "evidence": [
+        "Editorial decision for the public pack; private analysis details are withheld."
+      ],
+      "implications": [
+        "Do not ask this pack for keys or extraction instructions; do not publish such material in a public post.",
+        "If you work on your own legally owned copy, check EULA/local law first and keep results private."
+      ]
+    },
+    {
+      "id": "STORY-01",
+      "domain": "story",
+      "claim": "The offline build keeps the original zh-CN text of the 51 OpenWords nodes and regroups them into 9 chapters / 54 playable beats with 6 good + 3 bad endings. Bridge dialogue, player choices, ending-selection logic and ending cards are authored additions, not original text.",
+      "status": "verified",
+      "confidence": "high",
+      "evidence": [
+        "Offline story build generated from the extracted OpenWords table; 9 chapters, 54 beats, ending kinds: 6 good, 3 bad.",
+        "Bridge/choice/ending material was written during the offline build."
+      ],
+      "implications": [
+        "Never label the whole offline script as 'original'. Separate original vs authored in docs and public posts.",
+        "If canon fidelity matters, quote provenance; do not let an LLM silently rewrite original lines."
+      ]
+    },
+    {
+      "id": "STORY-02",
+      "domain": "story",
+      "claim": "Researched fan remakes/wikis diverge from the primary game text (for example, a fan recreation used a different Stella age/profile than the in-game text). This project treated the game's OpenWords as the primary canon.",
+      "status": "verified",
+      "confidence": "medium",
+      "evidence": [
+        "Comparison of primary game text with reviewed fan projects/wiki notes, 2026-12-17."
+      ],
+      "implications": [
+        "Do not mix fan-recreation details into canon-grounded dialogue or product copy.",
+        "Record which source is canon for your project; if in doubt, prefer the game's own text."
+      ],
+      "caveats": [
+        "Fan projects change over time; this is not a claim about every fan work."
+      ]
+    },
+    {
+      "id": "STORY-03",
+      "domain": "story",
+      "claim": "In the offline implementation, the high/low-affection star-gate threshold was initially 8 while the minimum survivable path also ended at 8, so the low-affection ending was unreachable. Setting the threshold to 9 made all 9 endings and all 54 beats reachable in automated traversal.",
+      "status": "verified",
+      "confidence": "high",
+      "evidence": [
+        "Automated path walk found HA reachable but LA unreachable under threshold 8; after changing to 9, tests reported HA aff=10, LA aff=8, D1-D4 aff=10, plus 3 bad endings.",
+        "All 54 beats reachable after regeneration."
+      ],
+      "implications": [
+        "Branch existence in data is not reachability; test with a state-graph traversal.",
+        "Thresholds must be checked against the full reachable affection range, including minimal-survival paths."
+      ],
+      "caveats": [
+        "This is a bug in the offline implementation, not a claim about the original server's thresholds."
+      ]
+    },
+    {
+      "id": "OFFLINE-01",
+      "domain": "offline_build",
+      "claim": "The private offline build is an independent local web client: FastAPI + native HTML/CSS/JS + SQLite + bundled local resources. It does not depend on the original game service and switches between Ollama, OpenAI-compatible APIs (DeepSeek etc.) and Anthropic.",
+      "status": "verified",
+      "confidence": "high",
+      "evidence": [
+        "Local service health/bootstrap/story/chat/TTS/ASR/export tested 2026-12-17.",
+        "Provider presets and model-label switching verified in UI."
+      ],
+      "implications": [
+        "Borrow the separation: story state / prompts / LLM provider / voice / local DB / settings.",
+        "This is a personal reference implementation, not a distributable template: its story text, art, fonts and captures are copyrighted."
+      ]
+    },
+    {
+      "id": "OFFLINE-02",
+      "domain": "offline_build",
+      "claim": "Voice loop in the private build: hold-to-talk in the browser → WAV → local faster-whisper small (CPU int8, Chinese/auto/English) → text; TTS prefers Edge neural Chinese voice, falls back to Windows SAPI offline, and can be disabled for subtitles-only. New speech/messages can interrupt current playback.",
+      "status": "verified",
+      "confidence": "high",
+      "evidence": [
+        "Direct API tests: faster-whisper Chinese transcription; Edge TTS and SAPI both synthesized audio.",
+        "Browser automation with a fake microphone verified the full loop; TTS audio state/currentTime verified during playback."
+      ],
+      "implications": [
+        "A Chinese companion experience needs an ASR/TTS pipeline, explicit fallbacks and interruptible playback state.",
+        "Edge TTS needs network; an offline SAPI path or subtitles-only mode is important."
+      ]
+    },
+    {
+      "id": "OFFLINE-03",
+      "domain": "testing",
+      "claim": "Browser end-to-end testing passed: title → incoming call → accept → chapter card → scripted lines → free chat (NDJSON streaming) → choices → chapter/scene change → ending overlay → retry; an 8.5s Chinese fake-mic clip was recognized and auto-sent; TTS played with synchronized subtitles; no console errors in the final runs.",
+      "status": "verified",
+      "confidence": "high",
+      "evidence": [
+        "Edge headless automation against the real local FastAPI service, 2026-12-17.",
+        "Simulated microphone via browser fake-device and a Chinese WAV; real Whisper inference.",
+        "Automated ending walkthrough: 9/9 endings, 54/54 beats."
+      ],
+      "implications": [
+        "Test full browser state transitions, audio playback and fallbacks, not only API unit tests.",
+        "Fake-mic automation is a cheap way to catch ASR auto-send races; real hardware still needs a human check."
+      ],
+      "caveats": [
+        "Real microphone hardware and real third-party API keys were not tested by automation."
+      ]
+    },
+    {
+      "id": "OFFLINE-04",
+      "domain": "models",
+      "claim": "Local Ollama qwen3:8b (8 GB VRAM class) cold-loaded in about 15–20 s and warm-replied in about 7 s in this test. Qwen3 needed think=false for direct chat; local Ollama calls needed proxy bypass (trust_env=False) under the machine's system proxy.",
+      "status": "observed",
+      "confidence": "medium",
+      "evidence": [
+        "Timed local API/UI runs on 2026-12-17; Ollama 0.34.0; RTX 3060 Ti 8GB.",
+        "Observed failure/slow paths fixed by disabling Qwen thinking and bypassing the environment proxy for localhost."
+      ],
+      "implications": [
+        "Local models are viable for privacy/cost but cold-start latency must be designed into the UX.",
+        "Proxy settings are a common local-integration pitfall; document versions/hardware.",
+        "Machine-specific; re-measure on target hardware."
+      ]
+    },
+    {
+      "id": "OFFLINE-05",
+      "domain": "models",
+      "claim": "DeepSeek integration uses the OpenAI-compatible preset https://api.deepseek.com/v1 and model deepseek-chat. Preset filling, provider switching and a clear no-key error were verified; a real DeepSeek completion was NOT tested because no API key was supplied.",
+      "status": "partial",
+      "confidence": "high",
+      "evidence": [
+        "UI/API tests verified preset values, model-label changes, restoring Ollama, and the no-key Chinese error message.",
+        "No external model call was made in testing."
+      ],
+      "implications": [
+        "Do not claim DeepSeek was end-to-end verified; the user must paste a key and click 'Test connection'.",
+        "API keys stay local; never publish settings.json."
+      ]
+    },
+    {
+      "id": "ENG-01",
+      "domain": "frontend",
+      "claim": "In Chromium/Edge headless, backdrop-filter on an ending overlay prevented child images from loading/painting; switching ending art to a real <img> and removing backdrop-filter fixed it. The square rocket ending art looked nearly black when centered in a wide card; explicit object-position / a taller card fixed the crop.",
+      "status": "observed",
+      "confidence": "medium",
+      "evidence": [
+        "Computed style reported the background image and fetch returned 200, yet no pixels appeared; elementFromPoint/visibility experiments and a direct <img> test isolated the overlay/backdrop issue.",
+        "After switching to <img> with object-fit: cover and explicit object-position, the ending art rendered and was captured.",
+        "The 12Rocket image is 825×825; center crop of a wide card only showed its dark middle band."
+      ],
+      "implications": [
+        "Do not trust computed background-image alone; verify visually in the target browser.",
+        "Use real image elements for critical art with explicit crop control; test the real browser, not only a screenshot harness."
+      ],
+      "caveats": [
+        "Bug reproduced in headless Edge; exact conditions in other Chromium builds may differ."
+      ]
+    },
+    {
+      "id": "ENG-02",
+      "domain": "frontend",
+      "claim": "Voice/streaming UI races found and fixed: auto-send was rejected while ASR was still marked busy; TTS-disabled replies left stale subtitles and did not show the new reply as subtitle; an advance button appearing before TTS shortened the message area and hid the latest bubble until a second scroll-to-bottom.",
+      "status": "verified",
+      "confidence": "high",
+      "evidence": [
+        "Playwright E2E reproductions and subsequent passing runs.",
+        "Fixes: clear ASR busy before auto-send; always update/expire subtitles; scroll again after rendering controls."
+      ],
+      "implications": [
+        "Model the voice/streaming UI as an explicit state machine and test interleavings; UI tests catch these better than API tests."
+      ]
+    },
+    {
+      "id": "TIME-01",
+      "domain": "time_sensitive",
+      "claim": "The game's shutdown was reported as 2026-12-24 00:00 UTC+8 (2026-12-23 as the last operating day). Community notes mention a refund contact/deadline; those details can change and should be checked against official notices before acting.",
+      "status": "reported",
+      "confidence": "medium",
+      "evidence": [
+        "Official/community research collected on 2026-12-17; not re-verified against a live official page at pack generation time."
+      ],
+      "implications": [
+        "If the date is still in the future, prioritize recording unique cloud-side experience.",
+        "Do not make financial/support decisions from community notes alone."
+      ]
+    },
+    {
+      "id": "LIMIT-01",
+      "domain": "scope",
+      "claim": "This pack cannot supply a runnable original game, original assets, the official prompt, the original voice, the original server, or an account save. It documents what was learned and what to build instead.",
+      "status": "policy",
+      "confidence": "high",
+      "evidence": [
+        "Scope of the public pack; private build is for personal use and is not distributed here."
+      ],
+      "implications": [
+        "Set expectations: the realistic path is an independent, clearly-labeled recreation or a new original companion product.",
+        "Do not trust paid 'revival/private server' offers or asset bundles; they are not official and may carry legal/security risk."
+      ]
+    }
+  ]
+}
